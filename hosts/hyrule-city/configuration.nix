@@ -73,6 +73,7 @@
 
   # Networking
   networking.firewall.enable = true;
+  networking.interfaces.enp34s0.wakeOnLan.enable = true;
   networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
   services.tailscale.enable = true;
   # Set your time zone.

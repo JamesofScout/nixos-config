@@ -553,11 +553,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1783620543,
-        "narHash": "sha256-Md9veinqhFkMf6v4ostEkQRVCvNbiKUiRmUjMmDFbO0=",
+        "lastModified": 1783626054,
+        "narHash": "sha256-abLObEitF8g5SZFVZHM7gUbj8fgzDJpJoFkwtDUSbBY=",
         "owner": "nix-tun",
         "repo": "nixos-modules",
-        "rev": "a61dba9af442af1df27bb15b6391d5643c533ee8",
+        "rev": "fad6e499d2a21bee92a27ae52ee112c9483344ff",
         "type": "github"
       },
       "original": {

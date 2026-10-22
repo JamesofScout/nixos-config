@@ -75,15 +75,13 @@
   };
 
   nix-tun.utils.containers.grafana.config.services.grafana.settings.security.secret_key = "SW2YcwTIb9zpOOhoPsMm";
-
-
   nix-tun.services.grafana = {
     enable = true;
     domain = "grafana.hatscript.de";
     loki.domain = "loki.hatscript.de";
     prometheus.domain = "prometheus.hatscript.de";
-    oauth = { };
   };
+  myprograms.services.jellyfin.enable = true;
 
   nix-tun.services.headscale = {
     enable = true;
@@ -93,42 +91,6 @@
   nix-tun.utils.containers.nextcloud.config = { ... }: {
     services.nextcloud.appstoreEnable = true;
   };
-
-  environment.systemPackages = with pkgs; [
-    jellyfin-ffmpeg
-  ];
-
-  nix-tun.utils.containers.jellyfin = {
-    domains.jellyfin = {
-      domain = "jellyfin.hatscript.de";
-      port = 8096;
-    };
-    volumes = {
-      "/var/cache/jellyfin" = { };
-      "/var/lib/jellyfin" = { };
-      "/media" = { owner = "jellyfin"; group = "jellyfin"; };
-      "/books" = { owner = "jellyfin"; group = "jellyfin"; };
-      "/cache" = { owner = "jellyfin"; group = "jellyfin"; };
-    };
-    config = { ... }: {
-      hardware.graphics = {
-        enable = true;
-        extraPackages = with pkgs; [ vpl-gpu-rt ];
-      };
-
-      environment.systemPackages = [
-        pkgs.jellyfin
-        pkgs.jellyfin-web
-        pkgs.jellyfin-ffmpeg
-      ];
-
-      services.jellyfin = {
-        enable = true;
-        transcoding.enableHardwareEncoding = true;
-      };
-    };
-  };
-
   nix.settings.trusted-users = [ "root" "@wheel" ];
 
   # Use the systemd-boot EFI boot loader.

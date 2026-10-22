@@ -14,6 +14,7 @@
     ./desktop/sunshine.nix
     ./desktop/cosmic.nix
     ./services/tailscale.nix
+    ./services/jellyfin.nix
     ./stylix.nix
     #./impermanence.nix
     ./yubikey-gpg.nix
