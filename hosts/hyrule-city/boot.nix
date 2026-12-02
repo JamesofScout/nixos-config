@@ -1,8 +1,7 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
+{ config
+, lib
+, pkgs
+, ...
 }: {
   # Boot
   boot.loader.grub = {
@@ -13,9 +12,7 @@
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.kernelParams = ["quiet"];
+  boot.kernelParams = [ "quiet" ];
 
-  # luks
-  boot.initrd.systemd.enable = true;
   boot.plymouth.enable = true;
 }

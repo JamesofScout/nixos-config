@@ -58,15 +58,18 @@
       ";
   };
 
+  programs.diff-so-fancy.enableGitIntegration = true;
+
   programs.git = {
     enable = true;
-    diff-so-fancy.enable = true;
-    aliases = {
-      lg = "log --color --graph --date=format:'%Y-%m-%d %H:%M:%S' --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%an>%Creset'";
-    };
-    userName = "florian";
-    userEmail = "florian.schubert.sg@gmail.com";
-    extraConfig = {
+    settings = {
+      alias = {
+        lg = "log --color --graph --date=format:'%Y-%m-%d %H:%M:%S' --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%an>%Creset'";
+      };
+      user = {
+        name = "florian";
+        email = "florian.schubert.sg@gmail.com";
+      };
       pull.rebase = true;
     };
   };

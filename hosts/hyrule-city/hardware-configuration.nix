@@ -32,7 +32,6 @@
 
   boot.initrd.luks.devices.cryptroot = {
     device = "/dev/disk/by-uuid/b37490da-51c2-4c80-a20f-a53987d03337";
-    preLVM = true;
   };
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

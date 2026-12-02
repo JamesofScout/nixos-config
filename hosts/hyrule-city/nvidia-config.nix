@@ -36,11 +36,11 @@
     # independent third-party "nouveau" open source driver).
     # Support is limited to the Turing and later architectures. Full list of
     # supported GPUs is at:
-    open = false;
+    open = true;
 
     # Might be needed for some games to work properly.
     # It might reduce performance
-    forceFullCompositionPipeline = false;
+    forceFullCompositionPipeline = true;
     # Enable the Nvidia settings menu,
     # accessible via `nvidia-settings`.
     nvidiaSettings = true;
