@@ -6,6 +6,7 @@
     hyprland-contrib.url = "github:hyprwm/contrib";
     home-manager.url = "github:nix-community/home-manager";
     stylix.url = "github:danth/stylix";
+    nix-topology.url = "github:oddlama/nix-topology";
     easyroam-nixpkgs.url = "github:NixOs/nixpkgs/f45b52f30f082f40bef75e18a9e17dec93657f47";
     nixvim = {
       url = "github:nix-community/nixvim";
@@ -15,11 +16,13 @@
     flake-utils.url = "github:numtide/flake-utils";
     nix-index-database.url = "github:nix-community/nix-index-database";
     impermanence.url = "github:nix-community/impermanence";
-    disko.url = "github:nix-community/disko";
+    disko.url = "github:headblockhead/disko";
   };
 
   outputs =
-    { nixpkgs
+    { self
+    , nixpkgs
+    , nix-topology
     , ...
     } @ inp:
     let
@@ -66,16 +69,6 @@
         specialArgs = { inherit inputs; };
       };
 
-      nixosConfigurations.stick = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          inputs.disko.nixosModules.disko
-          inputs.home-manager.nixosModules.home-manager
-          ./hosts/stick/configuration.nix
-          ./modules/modules.nix
-        ];
-      };
-
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
 
       devShells."x86_64-linux".default = with import nixpkgs { system = "x86_64-linux"; };
@@ -85,5 +78,31 @@
             "${toString ./.}/keys/users"
           ];
         };
-    };
+
+    } // (
+      let
+        forAllSystems = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed;
+      in
+      {
+        # This is the global topology module.
+        topology = forAllSystems (
+          system:
+          let
+            pkgs = import nixpkgs {
+              inherit system;
+              overlays = [ nix-topology.overlays.default ];
+            };
+          in
+          import nix-topology {
+            inherit pkgs; # Only this package set must include nix-topology.overlays.default
+            modules = [
+              # Your own file to define global topology. Works in principle like a nixos module but uses different options.
+              #./topology.nix
+              # Inline module to inform topology of your existing NixOS hosts.
+              { nixosConfigurations = self.nixosConfigurations; }
+            ];
+          }
+        );
+      }
+    );
 }

@@ -4,6 +4,7 @@
 }: {
   imports = [
     inputs.sops-nix.nixosModules.sops
+    inputs.nix-topology.nixosModules.default
     ./cli/better-tools.nix
     ./cli/nixvim.nix
     ./desktop/gnome.nix

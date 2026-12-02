@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }: {
+{ pkgs, lib, config, ... }: {
 
   boot.kernelModules = [ "sg" ];
 
@@ -14,11 +14,9 @@
     };
   };
 
-  nix-tun.services.traefik.services."arm" = {
-    servers = [
-      "http://localhost:8080"
-    ];
-    router.rule = "Host(`arm.hatscript.de`)";
+  contracts.reverseProxy.responder."${config.contracts.reverseProxy.defaultResponder}".request.arm = {
+    domain = "arm.hatscript.de";
+    internalUrl = "http://localhost:8080";
   };
 
   virtualisation.oci-containers = {
