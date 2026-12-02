@@ -53,7 +53,15 @@
   };
 
   services = {
-    printing.enable = true;
+    printing = {
+      enable = true;
+      drivers = with pkgs; [
+        cups-filters
+        cups-browsed
+        epson-escpr2
+        epson-escpr
+      ];
+    };
     cloudflare-warp.enable = true;
     fprintd.enable = false;
     pulseaudio.zeroconf.discovery.enable = true;
@@ -94,6 +102,7 @@
 
   services.avahi.enable = true;
   services.avahi.nssmdns4 = true;
+  virtualisation.docker.enable = true;
   # for a WiFi printer
   virtualisation.libvirtd.enable = true;
   services.avahi.openFirewall = true;

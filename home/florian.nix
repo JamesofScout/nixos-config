@@ -18,31 +18,10 @@
   home.packages = with pkgs; [
     texliveFull
     python3
-    spot
     dunst
-    gnomeExtensions.gsconnect
-    gnomeExtensions.tailscale-qs
     yubioath-flutter
     kitty
   ];
-
-  dconf.settings = {
-    # ...
-    "org/gnome/shell" = {
-      favorite-apps = [
-        "firefox-esr.desktop"
-        "code.desktop"
-        "org.gnome.Terminal.desktop"
-        "dev.alextren.Spot.desktop"
-        "org.gnome.Console.desktop"
-        "org.gnome.Nautilus.desktop"
-      ];
-      enabled-extensions = [
-        "gsconnect@andyholmes.github.io"
-        "tailscale-qs@tailscalejoaophi.github.com"
-      ];
-    };
-  };
 
   programs.fish = {
     enable = true;

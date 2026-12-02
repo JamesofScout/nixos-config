@@ -1,8 +1,7 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
+{ config
+, pkgs
+, lib
+, ...
 }: {
   options = {
     myprograms.desktop.gnome.enable = lib.mkEnableOption "Enable Gnome";
@@ -25,6 +24,8 @@
     environment.systemPackages = with pkgs; [
       gnome-boxes
       gnomeExtensions.gsconnect
+      gnomeExtensions.tailscale-qs
+      spot
     ];
 
     home-manager.sharedModules = [
@@ -35,6 +36,13 @@
             favorite-apps = [
               (lib.mkIf config.myprograms.desktop.firefox.enable "firefox-esr.desktop")
               "org.gnome.Nautilus.desktop"
+              "code.desktop"
+              "org.gnome.Terminal.desktop"
+              "org.gnome.Console.desktop"
+            ];
+            enabled-extensions = [
+              "gsconnect@andyholmes.github.io"
+              "tailscale-qs@tailscalejoaophi.github.com"
             ];
           };
         };

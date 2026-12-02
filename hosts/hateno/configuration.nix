@@ -40,12 +40,50 @@
     };
   };
 
+  systemd.network = {
+    netdevs."10-br0" = {
+      netdevConfig = {
+        Name = "br0";
+        Kind = "bridge";
+      };
+      bridgeConfig = {
+        STP = "yes";
+      };
+    };
+
+    networks = {
+      "20-enp37s0-bridge" = {
+        matchConfig.Name = "enp37s0";
+        networkConfig = {
+          Bridge = "br0";
+          #DHCP = "ipv4";
+          #IPv6AcceptRA = true;
+          #MulticastDNS = true;
+        };
+        #linkConfig.RequiredForOnline = "routable";
+      };
+      "20-br0" = {
+        matchConfig.Name = "br0";
+        networkConfig = {
+          DHCP = "ipv4";
+          IPv6AcceptRA = true;
+          #MulticastDNS = true;
+        };
+        linkConfig.RequiredForOnline = "routable";
+      };
+    };
+  };
+
+  myprograms.radarr.enable = true;
+
   nix-tun.storage.persist = {
     enable = true;
     path = "/fast-persist";
     subvolumes = {
+      "containers/radarr".path = "/mass-storage/containers/radarr";
       "containers/jellyfin".path = "/mass-storage/containers/jellyfin";
       "containers/arm".path = "/mass-storage/containers/arm";
+      "containers/nextcloud".path = "/mass-storage/containers/nextcloud";
     };
   };
 
@@ -63,6 +101,7 @@
     enable = true;
     letsencryptMail = "florian.schubert.sg@gmail.com";
   };
+  nix-tun.services.sops.enable = true;
   nix-tun.alloy.prometheus-host = null;
   nix-tun.services.containers.nextcloud = {
     enable = true;
@@ -72,6 +111,11 @@
   nix-tun.services.authelia = {
     enable = true;
     domain = "authelia.hatscript.de";
+  };
+
+  nix-tun.services.home-assistant = {
+    enable = true;
+    domain = "home.hatscript.de";
   };
 
   nix-tun.utils.containers.grafana.config.services.grafana.settings.security.secret_key = "SW2YcwTIb9zpOOhoPsMm";
@@ -101,14 +145,8 @@
   networking.useNetworkd = true;
   systemd.network.enable = true;
   services.resolved.enable = true;
-  systemd.network.networks."10-home" = {
-    matchConfig.Name = "enp37s0";
-    networkConfig = {
-      DHCP = "ipv4";
-      IPv6AcceptRA = true;
-    };
-    linkConfig.RequiredForOnline = "routable";
-  };
+  services.resolved.settings.Resolve.MulticastDNS = false;
+
 
   sops.useTmpfs = true;
   # Set your time zone.
